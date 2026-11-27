@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1",
+  "run_id": "synthetic-discovery-no-jd",
+  "data_mode": "synthetic",
+  "as_of": "2026-11-25",
+  "state": "quality_ready",
+  "brief": {
+    "goal": "合成测试：用户没有JD时的主动调研交付",
+    "role_interests": [
+      "热测试"
+    ],
+    "employer_scope": [],
+    "constraints": {},
+    "priorities": [
+      "技术实践"
+    ]
+  },
+  "profile": {},
+  "plan": {
+    "scope": "模拟无JD检索后尚未取得可验证岗位，不是真实招聘调研",
+    "deliverables": [
+      "岗位卡",
+      "待确认项",
+      "探索性能力方向"
+    ],
+    "permission": "synthetic_test",
+    "permission_basis": "自动化测试场景；不是用户确认记录"
+  },
+  "sources": [],
+  "evidence": [],
+  "jobs": [],
+  "career_notes": [],
+  "actions": [],
+  "limitations": [
+    "全部为合成测试；没有执行实际联网检索。",
+    "没有可验证岗位，不输出招聘或薪资结论。"
+  ],
+  "quality": {
+    "source_support": {
+      "passed": true,
+      "note": "合成零结果测试：已检查无虚构岗位，无个人适配或薪资结论。"
+    },
+    "requirements": {
+      "passed": true,
+      "note": "合成零结果测试：已检查无虚构岗位，无个人适配或薪资结论。"
+    },
+    "salary": {
+      "passed": true,
+      "note": "合成零结果测试：已检查无虚构岗位，无个人适配或薪资结论。"
+    },
+    "freshness": {
+      "passed": true,
+      "note": "合成零结果测试：已检查无虚构岗位，无个人适配或薪资结论。"
+    },
+    "personalization": {
+      "passed": true,
+      "note": "合成零结果测试：已检查无虚构岗位，无个人适配或薪资结论。"
+    }
+  },
+  "research": {
+    "mode": "research_first",
+    "status": "completed",
+    "log": [
+      {
+        "query": "合成测试查询词",
+        "channel": "合成搜索工具",
+        "outcome": "no_results",
+        "note": "模拟一次未取得有效岗位的检索，不代表真实市场结果"
+      }
+    ],
+    "next_steps": [
+      "调整或扩大已授权的检索范围；用户提供JD仍为可选"
+    ]
+  }
+}

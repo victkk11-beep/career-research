@@ -1,0 +1,4 @@
+interface:
+  display_name: "Career Research · 职业研究"
+  short_description: "根据专业或目标研究实习与职业岗位，比较要求并提供来源"
+  default_prompt: "使用 $career-research 根据我的专业或职业方向主动调研实习和职业岗位；JD及个人背景选填，请保留来源证据与待确认项。"

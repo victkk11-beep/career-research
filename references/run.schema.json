@@ -1,0 +1,978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Career Research minimum run contract v0.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "data_mode": {
+      "enum": [
+        "real",
+        "synthetic"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "awaiting_confirmation",
+        "awaiting_materials",
+        "extracting",
+        "analyzing",
+        "needs_review",
+        "quality_ready",
+        "delivered",
+        "researching"
+      ]
+    },
+    "brief": {
+      "type": "object",
+      "properties": {
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role_interests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "employer_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "priorities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "goal",
+        "role_interests",
+        "employer_scope",
+        "constraints",
+        "priorities"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "permission": {
+          "enum": [
+            "pending",
+            "user_authorized",
+            "synthetic_test"
+          ]
+        },
+        "permission_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "scope",
+        "deliverables",
+        "permission",
+        "permission_basis"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": {
+            "enum": [
+              "pasted_text",
+              "pdf",
+              "spreadsheet",
+              "webpage"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "readable",
+              "partial",
+              "login_required",
+              "failed"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "url",
+          "status",
+          "text",
+          "locator",
+          "published_at",
+          "captured_at",
+          "issue"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "source_id",
+          "quote",
+          "locator"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "employer": {
+                "$ref": "#/$defs/fact"
+              },
+              "employer_type": {
+                "$ref": "#/$defs/fact"
+              },
+              "title": {
+                "$ref": "#/$defs/fact"
+              },
+              "recruitment_type": {
+                "$ref": "#/$defs/fact"
+              },
+              "responsibilities": {
+                "$ref": "#/$defs/fact"
+              },
+              "education_major": {
+                "$ref": "#/$defs/fact"
+              },
+              "skills": {
+                "$ref": "#/$defs/fact"
+              },
+              "location": {
+                "$ref": "#/$defs/fact"
+              },
+              "internship_schedule": {
+                "$ref": "#/$defs/fact"
+              },
+              "salary": {
+                "$ref": "#/$defs/fact"
+              },
+              "working_conditions": {
+                "$ref": "#/$defs/fact"
+              },
+              "application": {
+                "$ref": "#/$defs/fact"
+              }
+            },
+            "required": [
+              "employer",
+              "employer_type",
+              "title",
+              "recruitment_type",
+              "responsibilities",
+              "education_major",
+              "skills",
+              "location",
+              "internship_schedule",
+              "salary",
+              "working_conditions",
+              "application"
+            ],
+            "additionalProperties": false
+          },
+          "usage": {
+            "enum": [
+              "internship",
+              "career_reference",
+              "unknown"
+            ]
+          },
+          "role_family": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "classification_reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "availability": {
+            "enum": [
+              "open",
+              "closed",
+              "expired",
+              "unknown"
+            ]
+          },
+          "availability_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 0
+          },
+          "deadline": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 0
+          },
+          "requirement_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "strength": {
+                  "enum": [
+                    "required",
+                    "preferred",
+                    "unclear"
+                  ]
+                },
+                "result": {
+                  "enum": [
+                    "met",
+                    "conflict",
+                    "unknown"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                },
+                "user_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 0,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "requirement",
+                "strength",
+                "result",
+                "reason",
+                "evidence_ids",
+                "user_fields"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "deadline_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 0
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "fields",
+          "usage",
+          "role_family",
+          "classification_reason",
+          "availability",
+          "availability_evidence_ids",
+          "deadline",
+          "checked_at",
+          "issues",
+          "requirement_checks",
+          "deadline_evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "career_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "job_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "job_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "job_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "job_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "source_support": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "passed",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "requirements": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "passed",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "salary": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "passed",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "freshness": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "passed",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "personalization": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "const": true
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "passed",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source_support",
+        "requirements",
+        "salary",
+        "freshness",
+        "personalization"
+      ],
+      "additionalProperties": false
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "status",
+        "log",
+        "next_steps"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "research_first",
+            "provided_only",
+            "hybrid"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "completed",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "query",
+              "channel",
+              "outcome",
+              "note"
+            ],
+            "properties": {
+              "query": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "channel": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "outcome": {
+                "enum": [
+                  "searched",
+                  "no_results",
+                  "blocked",
+                  "unavailable"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "operation": {
+                "enum": [
+                  "search",
+                  "read",
+                  "capability"
+                ]
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "outcome": {
+                      "enum": [
+                        "searched",
+                        "no_results",
+                        "blocked"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "round_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "funnel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "discovered_candidates",
+            "reviewed_candidates",
+            "full_descriptions",
+            "shortlisted"
+          ],
+          "properties": {
+            "discovered_candidates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reviewed_candidates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "full_descriptions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "shortlisted": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "channel",
+              "status",
+              "note",
+              "source_ids"
+            ],
+            "properties": {
+              "channel": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "checked",
+                  "partial",
+                  "blocked",
+                  "not_checked",
+                  "unavailable"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id",
+          "verdict",
+          "reasons",
+          "unknowns",
+          "next_step",
+          "evidence_ids"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "verdict": {
+            "enum": [
+              "verify",
+              "prepare",
+              "reference",
+              "exclude"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "next_step": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "data_mode",
+    "as_of",
+    "state",
+    "brief",
+    "profile",
+    "plan",
+    "sources",
+    "evidence",
+    "jobs",
+    "career_notes",
+    "actions",
+    "limitations",
+    "quality"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "unreadable",
+            "conflicting",
+            "not_applicable"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "value",
+        "state",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "stated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

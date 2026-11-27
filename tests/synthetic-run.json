@@ -1,0 +1,252 @@
+{
+  "schema_version": "0.1",
+  "run_id": "synthetic-loop-001",
+  "data_mode": "synthetic",
+  "as_of": "2026-11-25",
+  "state": "quality_ready",
+  "brief": {
+    "goal": "合成测试：验证实习岗位研究闭环",
+    "role_interests": [
+      "热测试"
+    ],
+    "employer_scope": [],
+    "constraints": {},
+    "priorities": [
+      "技术实践"
+    ]
+  },
+  "profile": {},
+  "plan": {
+    "scope": "仅处理一条合成JD，不形成市场统计",
+    "deliverables": [
+      "岗位卡",
+      "待确认项",
+      "探索性能力方向"
+    ],
+    "permission": "synthetic_test",
+    "permission_basis": "自动化测试场景；不是用户确认记录"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "合成测试JD",
+      "type": "pasted_text",
+      "url": null,
+      "status": "readable",
+      "text": "【合成测试资料，不代表真实招聘】\n合成测试企业甲（非真实雇主）\n热测试实习生（合成测试）\n日常实习\n协助整理热测试数据和编写实验记录。\n本科或硕士在读，能源与动力工程或相关专业。\n熟悉Excel；使用过Fluent者优先。\n合成测试城市\n每周到岗至少4天，持续至少3个月。\n本资料仅用于测试，不接受真实投递。",
+      "locator": "合成文本，第1—10行",
+      "published_at": null,
+      "captured_at": "2026-11-25",
+      "issue": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e-employer",
+      "source_id": "s1",
+      "quote": "合成测试企业甲（非真实雇主）",
+      "locator": "合成文本，第2行"
+    },
+    {
+      "id": "e-title",
+      "source_id": "s1",
+      "quote": "热测试实习生（合成测试）",
+      "locator": "合成文本，第3行"
+    },
+    {
+      "id": "e-recruitment_type",
+      "source_id": "s1",
+      "quote": "日常实习",
+      "locator": "合成文本，第4行"
+    },
+    {
+      "id": "e-responsibilities",
+      "source_id": "s1",
+      "quote": "协助整理热测试数据和编写实验记录。",
+      "locator": "合成文本，第5行"
+    },
+    {
+      "id": "e-education_major",
+      "source_id": "s1",
+      "quote": "本科或硕士在读，能源与动力工程或相关专业。",
+      "locator": "合成文本，第6行"
+    },
+    {
+      "id": "e-skills",
+      "source_id": "s1",
+      "quote": "熟悉Excel；使用过Fluent者优先。",
+      "locator": "合成文本，第7行"
+    },
+    {
+      "id": "e-location",
+      "source_id": "s1",
+      "quote": "合成测试城市",
+      "locator": "合成文本，第8行"
+    },
+    {
+      "id": "e-internship_schedule",
+      "source_id": "s1",
+      "quote": "每周到岗至少4天，持续至少3个月。",
+      "locator": "合成文本，第9行"
+    },
+    {
+      "id": "e-application",
+      "source_id": "s1",
+      "quote": "本资料仅用于测试，不接受真实投递。",
+      "locator": "合成文本，第10行"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j1",
+      "version": 1,
+      "fields": {
+        "employer": {
+          "value": "合成测试企业甲（非真实雇主）",
+          "state": "stated",
+          "evidence_ids": [
+            "e-employer"
+          ]
+        },
+        "employer_type": {
+          "value": null,
+          "state": "not_stated",
+          "evidence_ids": []
+        },
+        "title": {
+          "value": "热测试实习生（合成测试）",
+          "state": "stated",
+          "evidence_ids": [
+            "e-title"
+          ]
+        },
+        "recruitment_type": {
+          "value": "日常实习",
+          "state": "stated",
+          "evidence_ids": [
+            "e-recruitment_type"
+          ]
+        },
+        "responsibilities": {
+          "value": "协助整理热测试数据和编写实验记录。",
+          "state": "stated",
+          "evidence_ids": [
+            "e-responsibilities"
+          ]
+        },
+        "education_major": {
+          "value": "本科或硕士在读，能源与动力工程或相关专业。",
+          "state": "stated",
+          "evidence_ids": [
+            "e-education_major"
+          ]
+        },
+        "skills": {
+          "value": "熟悉Excel；使用过Fluent者优先。",
+          "state": "stated",
+          "evidence_ids": [
+            "e-skills"
+          ]
+        },
+        "location": {
+          "value": "合成测试城市",
+          "state": "stated",
+          "evidence_ids": [
+            "e-location"
+          ]
+        },
+        "internship_schedule": {
+          "value": "每周到岗至少4天，持续至少3个月。",
+          "state": "stated",
+          "evidence_ids": [
+            "e-internship_schedule"
+          ]
+        },
+        "salary": {
+          "value": null,
+          "state": "not_stated",
+          "evidence_ids": []
+        },
+        "working_conditions": {
+          "value": null,
+          "state": "not_stated",
+          "evidence_ids": []
+        },
+        "application": {
+          "value": "本资料仅用于测试，不接受真实投递。",
+          "state": "stated",
+          "evidence_ids": [
+            "e-application"
+          ]
+        }
+      },
+      "usage": "internship",
+      "role_family": "测试与实验",
+      "classification_reason": "职责明确涉及热测试数据与实验记录；属于系统分析分类。",
+      "availability": "unknown",
+      "availability_evidence_ids": [],
+      "deadline": null,
+      "checked_at": "2026-11-25",
+      "issues": [
+        "薪资未说明",
+        "招聘有效性未知"
+      ],
+      "requirement_checks": [
+        {
+          "requirement": "每周至少到岗4天",
+          "strength": "required",
+          "result": "unknown",
+          "reason": "未提供个人到岗条件，不能判断",
+          "evidence_ids": [
+            "e-internship_schedule"
+          ],
+          "user_fields": []
+        }
+      ],
+      "deadline_evidence_ids": []
+    }
+  ],
+  "career_notes": [
+    {
+      "text": "探索性方向：可准备热测试数据整理与实验记录项目；仅一个合成样本，不能推断市场需求。",
+      "job_ids": [
+        "j1"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "text": "真实研究时先核实岗位有效性、薪资及个人到岗条件。本合成岗位不可投递。",
+      "job_ids": [
+        "j1"
+      ]
+    }
+  ],
+  "limitations": [
+    "全部为合成测试，不是招聘信息。",
+    "仅一条岗位，无法进行岗位间比较。",
+    "未提供个人背景，不能判断个人适配或技能差距。"
+  ],
+  "quality": {
+    "source_support": {
+      "passed": true,
+      "note": "合成字段均对应测试正文；没有真实来源核验。"
+    },
+    "requirements": {
+      "passed": true,
+      "note": "本科或硕士保留或关系，Fluent保留优先。"
+    },
+    "salary": {
+      "passed": true,
+      "note": "原文无薪资，保留not_stated。"
+    },
+    "freshness": {
+      "passed": true,
+      "note": "没有开放证据，状态unknown。"
+    },
+    "personalization": {
+      "passed": true,
+      "note": "背景为空，条件核对unknown。"
+    }
+  }
+}

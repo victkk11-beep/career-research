@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0-rc.3",
+  "schema_version": "0.1",
+  "status": "release_candidate_not_submitted",
+  "submission": "manual_by_user_only",
+  "distribution": {
+    "model": "free_open_source",
+    "license": "MIT",
+    "first": "https://skill.xfyun.cn/",
+    "later": "GitHub"
+  },
+  "tested": {
+    "python": "3.14.8",
+    "jsonschema": "4.26.0",
+    "program_tests_passed": 65,
+    "skill_format": "passed",
+    "local_links": "passed",
+    "task_checkpoint_recovery": "program_test_passed",
+    "real_page_functional_records": 3,
+    "real_task_revision_and_redelivery": "passed",
+    "no_jd_start_zero_result_and_unavailable_network": "program_tests_passed",
+    "synthetic_no_jd_delivery": "passed",
+    "real_no_jd_search_read_deliver": "partial_scope_functional_run_2_queries_2_details; same-day excerpts reused",
+    "brief_revision_cross_day_and_research_rounds": "program_tests_passed",
+    "peer_definition_review_count": 3,
+    "synthetic_funnel_coverage_decisions": "passed",
+    "real_source_review": {
+      "date": "2026-11-26",
+      "candidate_pages": 25,
+      "readable_pages": 24,
+      "failed_pages": 1,
+      "detail_attempts": 39,
+      "agent_review_drafts": 19,
+      "reserved_for_human_review": 5,
+      "human_verified": false,
+      "blind_holdout": false,
+      "accuracy_measured": false
+    },
+    "cli_process_test_groups": 5,
+    "archive_extracted_execution": "65 tests; local Windows Python 3.14.8; existing interpreter",
+    "optional_dependency_unavailable": "python -S simulation; basic operations pass; full validation fails clearly without changing task",
+    "source_provenance_integrity": "text hash, original URL, title and recorded dates; legacy manifests supported; not tamper-proof attestation",
+    "ocr_transcription_metadata": "synthetic text metadata and change protection; OCR engine and visual accuracy not tested"
+  },
+  "real_smoke_test_limits": "same Agent extraction and review; no independent gold labels; not an accuracy benchmark",
+  "not_validated": [
+    "independent_real_jd_holdout_accuracy",
+    "AStudio_runtime",
+    "SkillHub_import",
+    "platform_specific_collectors",
+    "PDF_spreadsheet_OCR",
+    "multiple_operating_systems",
+    "fresh_machine_dependency_installation",
+    "independent_agent_behavior_observation",
+    "real_user_value",
+    "cross_major_independent_semantic_accuracy"
+  ],
+  "known_limits": [
+    "single_writer_per_task",
+    "semantic_fact_support_requires_Agent_review",
+    "recovery_restarts_unsaved_semantic_work",
+    "tool_results_are_recorded_by_Agent_not_independently_attested",
+    "peer_skills_read_not_executed; no third-party code copied"
+  ],
+  "decisions_pending": [
+    "publisher_account_namespace_and_platform_version_acceptance"
+  ],
+  "default_input_mode": "research_first",
+  "user_jd_required": false,
+  "release_date": "2026-11-27",
+  "l3_acceptance": "not_established",
+  "copyright": "Energy Career Intelligence contributors",
+  "scope": "general career research; expanded scope has no independent cross-major quality evaluation"
+}
